@@ -641,18 +641,33 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
   });
 })();
 
-// ---- live GitHub star pill: for every paper with a repo and > 100 stars, show it before the title ----
+</script>
+
+<script>
 (function () {
-  var THRESHOLD = 100;                 // only show if stars > 100
-  var CACHE_TTL = 6 * 3600 * 1000;     // cache star counts 6h to limit API calls
+  var THRESHOLD = 100;
+  var CACHE_TTL = 6 * 3600 * 1000;
   var GH_MARK = '<svg class="gh-star-mark" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>';
 
   function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : n; }
 
+  /* Verified 2026-12-23. Use only when the visitor has no saved result. */
+  var snapshot = {
+    "AlayaLab/Evoke": 972,
+    "AlayaLab/AlayaWorld": 795,
+    "AlayaLab/MeshAxiom": 153,
+    "AlayaLab/Marionette": 142,
+    "AlayaLab/AgenticSTS": 114,
+    "stdstu12/YUME": 690,
+    "AlayaLab/WildWorld": 354,
+    "ShandaAI/PackForcing": 210,
+    "Lixsp11/sekai-codebase": 317
+  };
+
   function cacheGet(repo) {
     try {
       var o = JSON.parse(localStorage.getItem('ghstar:' + repo) || 'null');
-      return (o && Date.now() - o.t < CACHE_TTL) ? o.n : null;
+      return o && typeof o.n === "number" && typeof o.t === "number" ? o : null;
     } catch (e) { return null; }
   }
   function cacheSet(repo, n) {
@@ -669,7 +684,15 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
   }
 
   function place(box, repo, n) {
-    if (n <= THRESHOLD || box.querySelector('.gh-star')) return;
+    var badge = box.querySelector('.gh-star');
+    if (n <= THRESHOLD) {
+      if (badge) badge.remove();
+      return;
+    }
+    if (badge) {
+      badge.querySelector('.gh-star-count').textContent = fmt(n);
+      return;
+    }
     var strong = box.querySelector('.paper-box-text strong');
     if (!strong) return;
     var a = document.createElement('a');
@@ -682,20 +705,47 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
     strong.parentNode.insertBefore(a, strong);
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.paper-box'), function (box) {
+  var groups = Object.create(null);
+  document.querySelectorAll('.paper-box').forEach(function (box) {
     var repo = repoOf(box);
-    if (!repo) return;
+    if (repo) (groups[repo] || (groups[repo] = [])).push(box);
+  });
+
+  var queue = [];
+  function render(repo, n, fallback) {
+    groups[repo].forEach(function (box) {
+      place(box, repo, n);
+      var badge = box.querySelector('.gh-star');
+      if (badge) badge.title = repo + (fallback ? ' (saved star count)' : ' on GitHub');
+    });
+  }
+  Object.keys(groups).forEach(function (repo) {
     var cached = cacheGet(repo);
-    if (cached !== null) { place(box, repo, cached); return; }
+    var fresh = cached && Date.now() - cached.t < CACHE_TTL;
+    var n = cached ? cached.n : snapshot[repo];
+    if (typeof n === 'number') render(repo, n, !fresh);
+    if (!fresh) queue.push(repo);
+  });
+
+  function refresh() {
+    var repo = queue.shift();
+    if (!repo) return;
     fetch('https://api.github.com/repos/' + repo)
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (r.status === 403 || r.status === 429) queue.length = 0;
+        return r.ok ? r.json() : null;
+      })
       .then(function (d) {
         if (!d || typeof d.stargazers_count !== 'number') return;
         cacheSet(repo, d.stargazers_count);
-        place(box, repo, d.stargazers_count);
+        render(repo, d.stargazers_count, false);
       })
-      .catch(function () {});
-  });
+      .catch(function () { /* Keep the last known count on network errors. */ })
+      .then(refresh);
+  }
+  if (window.fetch) {
+    for (var i = 0; i < 3; i++) refresh();
+  }
 })();
 </script>
 

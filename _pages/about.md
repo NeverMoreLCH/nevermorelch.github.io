@@ -215,9 +215,9 @@ If you are interested, please feel free to reach out via email (can be found bel
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='images/thumbnail/2025-arxiv-zhai.png' alt="sym"></div></div>
 <div class='paper-box-text' markdown="1">
-  **Multi-Step Reasoning for Embodied Question Answering via Tool Augmentation**
+  **ToolEQA: Multi-Step Reasoning for Embodied Question Answering via Tool Augmentation**
   - Mingliang Zhai<span style="color:red;">*</span>, Hansheng Liang<span style="color:red;">*</span>, Xiaomeng Fan<span style="color:red;">*</span>, Zhi Gao, `Chuanhao Li`, Che Sun, Xu Bin, Yuwei Wu, and Yunde Jia.
-  - [ICLR 2027] [[paper]](https://arxiv.org/abs/2510.20310)
+  - [ICLR 2027] [[paper]](https://arxiv.org/abs/2510.20310) [[homepage]](https://tooleqa.github.io/) [[code]](https://github.com/ToolEQA/ToolEQA) [[data]](https://modelscope.cn/datasets/zmling22/EQA-RT)
 </div>
 </div>
 

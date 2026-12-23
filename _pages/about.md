@@ -43,6 +43,7 @@ If you are interested, please feel free to reach out via email (can be found bel
 <span class='anchor' id='-news'></span>
 
 # 🔥 News
+- [Dec'2026] **Two** papers are accepted by <u>ICLR 2027</u>.
 - [Oct'2026] We release **[MeshAxiom](https://alaya-lab.github.io/MeshAxiom/)**, an agent-native 3D foundation stack for programmable worlds.
 - [Sep'2026] **One** paper is accepted by <u>NeurIPS 2026</u>.
 - [Sep'2026] We release **[AlayaVista](https://arxiv.org/abs/2609.14462)**, a camera-controllable streaming world model that evolves panoramic latent states and renders high-fidelity perspective videos.
@@ -174,14 +175,6 @@ If you are interested, please feel free to reach out via email (can be found bel
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2025</div><img src='images/thumbnail/2025-arxiv-zhai.png' alt="sym"></div></div>
-<div class='paper-box-text' markdown="1">
-  **Multi-Step Reasoning for Embodied Question Answering via Tool Augmentation**
-  - Mingliang Zhai<span style="color:red;">*</span>, Hansheng Liang<span style="color:red;">*</span>, Xiaomeng Fan<span style="color:red;">*</span>, Zhi Gao, `Chuanhao Li`, Che Sun, Xu Bin, Yuwei Wu, and Yunde Jia.
-  - [arXiv 2025] [[paper]](https://arxiv.org/abs/2510.20310)
-</div>
-</div>
-
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2025</div><img src='images/thumbnail/2025-arxiv-mao.png' alt="sym"></div></div>
 <div class='paper-box-text' markdown="1">
   **YUME: An Interactive World Generation Model**
@@ -210,7 +203,23 @@ If you are interested, please feel free to reach out via email (can be found bel
 <span class='anchor' id='-lwzl'></span>
 
 # 📝 Selected Publications
-<p style="color:red;"><strong>* indicates equal contribution, 📧 indicates corresponding author</strong></p>
+<p style="color:red;"><strong>* indicates equal contribution, 📧 indicates corresponding author, † indicates project lead</strong></p>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><div class="video-thumb fitvidsignore" onclick="openVideoModal('QX7PBBaBGdc')"><iframe src="https://www.youtube.com/embed/QX7PBBaBGdc?autoplay=1&mute=1&loop=1&playlist=QX7PBBaBGdc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1" title="Alaya-EVOKE demo" allow="autoplay; encrypted-media"></iframe><span class="video-play">▶</span></div></div></div>
+<div class='paper-box-text' markdown="1">
+  **Alaya-EVOKE: From Linear-Scaling Supervision to Endless World**
+  - Yuanyang Yin, Gongxuan Wang, Yifan Zhan, `Chuanhao Li`<span style="color:red;">†</span>, Kaipeng Zhang, and Feng Zhao.
+  - [ICLR 2027] [[paper]](https://arxiv.org/abs/2608.13546) [[homepage]](https://evoke-world.github.io/Evoke/) [[youtube]](https://www.youtube.com/watch?v=QX7PBBaBGdc) [[code]](https://github.com/SII-YuanyangYin/Evoke)
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='images/thumbnail/2025-arxiv-zhai.png' alt="sym"></div></div>
+<div class='paper-box-text' markdown="1">
+  **Multi-Step Reasoning for Embodied Question Answering via Tool Augmentation**
+  - Mingliang Zhai<span style="color:red;">*</span>, Hansheng Liang<span style="color:red;">*</span>, Xiaomeng Fan<span style="color:red;">*</span>, Zhi Gao, `Chuanhao Li`, Che Sun, Xu Bin, Yuwei Wu, and Yunde Jia.
+  - [ICLR 2027] [[paper]](https://arxiv.org/abs/2510.20310)
+</div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">NeurIPS 2026</div><img src='images/thumbnail/2026-neurips-gameverse.png' alt="GameVerse dataset pipeline and statistics"></div></div>
 <div class='paper-box-text' markdown="1">

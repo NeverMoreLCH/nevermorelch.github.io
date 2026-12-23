@@ -507,6 +507,7 @@ If you are interested, please feel free to reach out via email (can be found bel
 <span class='anchor' id='-xshy'></span>
 
 # 🏛️ Academic Activities
+- Area Chair of MM.
 - Conference Reviewer of ACL-ARR, CVPR, ECCV, ICCV, ICLR, ICML, IJCAI, MM, NeurIPS, etc.
 - Journal Reviewer of T-MM.
 - Invited Speaker in [The 3rd SMBU-BIT Machine Intelligence Graduate Student Forum](https://www.smbu.edu.cn/zskxwhj/info/1097/3708.htm).

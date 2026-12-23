@@ -91,7 +91,7 @@ If you are interested, please feel free to reach out via email (can be found bel
   **Alaya-EVOKE: From Linear-Scaling Supervision to Endless World**
   - Yuanyang Yin, Gongxuan Wang, Yifan Zhan, `Chuanhao Li`, Kaipeng Zhang, and Feng Zhao.
   - (`Chuanhao Li` as **Project Lead**)
-  - [Technical Report] [[paper]](https://arxiv.org/abs/2608.13546) [[homepage]](https://evoke-world.github.io/Evoke/) [[youtube]](https://www.youtube.com/watch?v=QX7PBBaBGdc) [[code]](https://github.com/SII-YuanyangYin/Evoke)
+  - [Technical Report] [[paper]](https://arxiv.org/abs/2608.13546) [[homepage]](https://evoke-world.github.io/Evoke/) [[youtube]](https://www.youtube.com/watch?v=QX7PBBaBGdc) [[code]](https://github.com/AlayaLab/Evoke)
 </div>
 </div>
 
@@ -209,7 +209,7 @@ If you are interested, please feel free to reach out via email (can be found bel
 <div class='paper-box-text' markdown="1">
   **Alaya-EVOKE: From Linear-Scaling Supervision to Endless World**
   - Yuanyang Yin, Gongxuan Wang, Yifan Zhan, `Chuanhao Li`<span style="color:red;">†</span>, Kaipeng Zhang, and Feng Zhao.
-  - [ICLR 2027] [[paper]](https://arxiv.org/abs/2608.13546) [[homepage]](https://evoke-world.github.io/Evoke/) [[youtube]](https://www.youtube.com/watch?v=QX7PBBaBGdc) [[code]](https://github.com/SII-YuanyangYin/Evoke)
+  - [ICLR 2027] [[paper]](https://arxiv.org/abs/2608.13546) [[homepage]](https://evoke-world.github.io/Evoke/) [[youtube]](https://www.youtube.com/watch?v=QX7PBBaBGdc) [[code]](https://github.com/AlayaLab/Evoke)
 </div>
 </div>
 

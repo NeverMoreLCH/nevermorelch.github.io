@@ -203,7 +203,7 @@ If you are interested, please feel free to reach out via email (can be found bel
 <span class='anchor' id='-lwzl'></span>
 
 # 📝 Selected Publications
-<p style="color:red;"><strong>* indicates equal contribution, 📧 indicates corresponding author, † indicates project lead</strong></p>
+<p style="color:red;"><strong>* indicates equal contribution, † indicates project lead, 📧 indicates corresponding author</strong></p>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><div class="video-thumb fitvidsignore" onclick="openVideoModal('QX7PBBaBGdc')"><iframe src="https://www.youtube.com/embed/QX7PBBaBGdc?autoplay=1&mute=1&loop=1&playlist=QX7PBBaBGdc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1" title="Alaya-EVOKE demo" allow="autoplay; encrypted-media"></iframe><span class="video-play">▶</span></div></div></div>
 <div class='paper-box-text' markdown="1">
